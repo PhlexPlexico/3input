@@ -36,8 +36,8 @@ void getIpAddr(){
     server.sin_port = htons (80);
     server.sin_addr.s_addr = gethostid();
     //Move the cursor to the middle of the screen
-    printf("\x1b[15;9H");
-    printf("\x1b[47;30mIP Address: %s\x1b[0m", inet_ntoa(server.sin_addr));
+    printf("\x1b[15;15H");
+    printf("IP Address: \x1b[96m%s\x1b[0m", inet_ntoa(server.sin_addr));
     printf("\x1b[16;8HUse this IP in your input viewer!");
     close(sock);
     socExit();

@@ -89,15 +89,5 @@ add sp, sp, #0x14
 pop {r4, pc}
 .pool
 
-RemoveZLZR:
-.org 0x105884
-mov r1, #0
-stmea sp, {r1, r2}
-mov r3, #0
-
-.org 0x1048D0 // Remove ZL/ZR from irrstSamplingThread
-orr r1, r1, #0x20000
-.org 0x1048E4
-orr r0, r0, #0x10000
 
 .close

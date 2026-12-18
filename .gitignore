@@ -12,3 +12,4 @@ code.bin
 
 # any dumped system module code
 *code.bin
+code*.bin
