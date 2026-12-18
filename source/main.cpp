@@ -22,6 +22,7 @@
 
 #include "hid_shared.h"
 #include "irkeys.hpp"
+#include "led.hpp"
 #include "net.h"
 #include "wifi.hpp"
 #include "protocol.h"
@@ -42,6 +43,7 @@ void __appInit(void) {
 }
 
 void __appExit(void) {
+    ledExit();
     hidExit();
     srvExit();
 }
@@ -96,6 +98,8 @@ int main(int, char**) {
     NetServer net;
     if (!netInit(&net))
         return -1;
+
+    ledBlue3();
 
     Handle timer;
     svcCreateTimer(&timer, RESET_PULSE);
@@ -165,6 +169,8 @@ int main(int, char**) {
         u64 now = svcGetSystemTick();
         if (now >= nextAccept) {
             netAccept(&net);
+            if (net.num_clients > 0)
+                ledGreen5();
             nextAccept = now + ACCEPT_INTERVAL_TICKS;
         }
 
@@ -201,6 +207,7 @@ int main(int, char**) {
             homeActive = homeReported = false;
     }
 
+    ledRed3Blocking();
     svcCancelTimer(timer);
     svcCloseHandle(timer);
     if (notifications)
